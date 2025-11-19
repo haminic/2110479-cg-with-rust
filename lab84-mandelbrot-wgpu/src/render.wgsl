@@ -31,11 +31,12 @@ var<private> UVS: array<vec2f, 6> = array<vec2f, 6>(
 fn vs_main(@builtin(vertex_index) in_vertex_index: u32) -> VertexOutput {
     // TODO: Create a VertexOutput and fill in the clip_position and uv
 
-
     var out: VertexOutput;
+    let pos = POSITIONS[in_vertex_index];
+    let uv = UVS[in_vertex_index];
     // TODO: Set the clip position and UV coordinates
-    out.clip_position = vec4f(0.0, 0.0, 0.0, 1.0); // Replace this line
-    out.uv = vec2f(0.0, 0.0); // Replace this line
+    out.clip_position = vec4f(pos, 0.0, 1.0); // Replace this line
+    out.uv = uv; // Replace this line
     return out;
 }
 
@@ -45,5 +46,5 @@ fn fs_main(in: VertexOutput) -> @location(0) vec4f {
     // Hint: Use textureSample(texture, sampler, uv_coordinates)
 
     // TODO: Sample and return the texture color
-    return vec4f(1.0, 0.0, 1.0, 1.0); // Replace with textureSample
+    return textureSample(my_texture, my_sampler, in.uv);
 }
